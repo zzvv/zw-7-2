@@ -137,7 +137,7 @@ export const useEditorStore = defineStore('editor', () => {
   snapshot()
 
   return {
-    canvasWidth, canvasHeight, scale, widgets, selectedIds, selectedWidgets,
+    canvasWidth, canvasHeight, scale, widgets, selectedIds, selectedWidgets, history, historyIndex,
     addWidget, updateWidget, removeWidget, selectWidget, moveBy,
     bringToFront, sendToBack, undo, redo, exportJSON, importJSON, clearCanvas, snapshot
   }

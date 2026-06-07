@@ -32,6 +32,21 @@
               <el-button size="small" @click="store.sendToBack(widget.id)">置底</el-button>
             </div>
           </div>
+          <div class="prop-group">
+            <div class="prop-label">锁定</div>
+            <div class="prop-row">
+              <el-switch
+                v-model="widget.locked"
+                active-text="已锁定"
+                inactive-text="未锁定"
+                inline-prompt
+                @change="update({ locked: $event })"
+              />
+            </div>
+            <div v-if="widget.locked" class="lock-tip">
+              锁定后画布上不可拖拽和缩放，但仍可在此编辑属性
+            </div>
+          </div>
         </el-tab-pane>
         <el-tab-pane label="样式" name="style">
           <component :is="stylePanel" :widget="widget" @update="updateProps" />
@@ -143,5 +158,11 @@ function updateProps(props) {
   width: 28px;
   text-align: right;
   flex-shrink: 0;
+}
+.lock-tip {
+  font-size: 11px;
+  color: #e6a23c;
+  margin-top: 4px;
+  line-height: 1.5;
 }
 </style>

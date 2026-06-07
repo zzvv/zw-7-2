@@ -1,12 +1,12 @@
 <template>
   <div
     class="widget-wrap"
-    :class="{ selected }"
+    :class="{ selected, locked: widget.locked }"
     :style="wrapStyle"
     @mousedown.stop="onMouseDown"
   >
     <component :is="widgetComponent" v-bind="widget.props" />
-    <template v-if="selected">
+    <template v-if="selected && !widget.locked">
       <div class="resize-handle n" @mousedown.stop="onResize($event, 'n')" />
       <div class="resize-handle s" @mousedown.stop="onResize($event, 's')" />
       <div class="resize-handle w" @mousedown.stop="onResize($event, 'w')" />
@@ -16,6 +16,11 @@
       <div class="resize-handle sw" @mousedown.stop="onResize($event, 'sw')" />
       <div class="resize-handle se" @mousedown.stop="onResize($event, 'se')" />
     </template>
+    <div v-if="widget.locked" class="lock-badge" title="已锁定">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+      </svg>
+    </div>
   </div>
 </template>
 
@@ -60,6 +65,7 @@ function onMouseDown(e) {
   emit('select', e.ctrlKey || e.metaKey)
   emit('bring-to-front')
   if (e.button !== 0) return
+  if (props.widget.locked) return
   const startX = e.clientX
   const startY = e.clientY
   const origX = props.widget.x
@@ -119,6 +125,12 @@ function onResize(e, dir) {
 .widget-wrap.selected {
   outline: 1px dashed #409eff;
 }
+.widget-wrap.locked.selected {
+  outline: 1px dashed #e6a23c;
+}
+.widget-wrap.locked {
+  cursor: not-allowed;
+}
 .resize-handle {
   position: absolute;
   width: 8px;
@@ -135,4 +147,19 @@ function onResize(e, dir) {
 .resize-handle.ne { right: -4px; top: -4px; cursor: ne-resize; }
 .resize-handle.sw { left: -4px; bottom: -4px; cursor: sw-resize; }
 .resize-handle.se { right: -4px; bottom: -4px; cursor: se-resize; }
+.lock-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  background: #e6a23c;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
 </style>
